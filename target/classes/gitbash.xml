@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="fc8465ad-ca59-4d2d-babc-82af74e6e1c6" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="gitbashFlow" doc:id="44ec0281-3a95-4dff-a623-18e5b0e4a904" >
+		<http:listener doc:name="Listener" doc:id="30c6432a-3852-43d2-99e4-f897cf8b89ff" config-ref="HTTP_Listener_config" path="/database"/>
+		<logger level="INFO" doc:name="Logger" doc:id="db92429a-7476-48a4-9941-4405f2ddc76d" message="data received #[payload]"/>
+		<ee:transform doc:name="Transform Message" doc:id="2cf8708b-105b-470f-8479-a4a936dd9bbd" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="fc33b7e8-0316-4c89-b24d-0571db0a6ec2" message="received #[payload]"/>
+	</flow>
+</mule>
